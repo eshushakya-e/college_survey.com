@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign-Up</title>
+  <link rel="stylesheet" href="regi.css">
+</head>
+<body>
+<div class="container">
+  <div class="form-container">
+    <div class="form-header">
+      <h2>Sign-Up</h2>
+    </div>
+
+    <form id="signup-form">
+      <label><input type="text" id="fullName" placeholder="Full Name" required></label>
+      <label><input type="text" id="country" placeholder="Country" required></label>
+
+      <div class="gender">
+        <label><input type="radio" name="gender" value="male" required> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </div>
+
+      <label><input type="date" id="dob" required></label>
+      <label><input type="text" id="mobile" placeholder="Mobile Number" required></label>
+      <label><input type="email" id="email" placeholder="Email" required></label>
+      <label><input type="password" id="password" placeholder="Create a Password" required></label>
+        <button type="button" class="toggle-password" id="togglePassword" title="Show/Hide Password">👁️</button>
+      <label><input type="password" id="confirmPassword" placeholder="Confirm Password" required></label>
+
+
+      <label class="checkbox">
+        <input type="checkbox" required> I accept T&C
+      </label>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+<script>
+    // Password show/hide functionality
+   const togglePassword = document.getElementById("togglePassword");
+   const passwordField = document.getElementById("password");
+
+   togglePassword.addEventListener("click", () => {
+     const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+     passwordField.setAttribute("type", type);
+     togglePassword.textContent = type === "password" ? "👁️" : "🙈";
+   });
+
+ document.getElementById("signup-form").addEventListener("submit", function(e) {
+   e.preventDefault();
+
+   const name = document.getElementById("fullName").value.trim();
+   const email = document.getElementById("email").value.trim();
+   const password = document.getElementById("password").value;
+   const confirmPassword = document.getElementById("confirmPassword").value;
+
+   if (password !== confirmPassword) {
+     alert("⚠️ Passwords do not match!");
+     return;
+   }
+
+   // Save user data to localStorage
+   const userData = { name, email, password };
+   localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+   alert("🎉 Registration Successful!");
+   window.location.href = "login.html"; 
+ });
+</script>
+</body>
+</html>
